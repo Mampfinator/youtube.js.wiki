@@ -33,9 +33,9 @@ const client = new ScrapingClient({ useOrchestrator: new CustomOrchestrator() })
 
 ## Using `Context`s (the detailed way)
 
-If you need to have more control over when and how requests are made, you can use `Contexts`. They abstract a YouTube page and all its data and are automatically created from URLs.
+If you need to have more control over when and how requests are made, you can use `Context`s. They abstract a YouTube page and all its data and are automatically created from URLs.
 
-> :bulb: you can implement your own contexts with custom behavior. See the section below for details.
+> :bulb: you can implement your own `Context`s with custom behavior. See the section below for details.
 
 ```ts
 import { CommunityContext } from "youtube.js";
@@ -54,10 +54,12 @@ console.log(posts);
 
 ### Implementing custom `Context`s
 
-You can implement custom Contexts! It's not *too* hard, but it comes with some caveats.
+You can implement custom `Context`s! It's not *too* hard, but it comes with some caveats.
 You define a class as a `Context` by decorating it with the `Context` decorator:
 
 ```ts
+import { Context } from "youtube.js";
+
 @Context(/a/, 5)
 class AContext {}
 ```
