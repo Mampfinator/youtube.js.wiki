@@ -22,7 +22,9 @@ If you need to have more control over when and how requests are made, you can us
 ```ts
 import { CommunityContext } from "@sireatsalot/youtube.js";
 
-const context = await client.contextFromUrl<CommunityContext>("https://youtube.com/@Rizuna_Ch/community");
+const context = await client.contextFromUrl<CommunityContext>(
+    "https://youtube.com/@Rizuna_Ch/community"
+);
 if (context.isErr()) return console.error(context.error);
 
 // for ElementContext#fetchAll doesn't return anything useful in the successful case.
