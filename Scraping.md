@@ -69,11 +69,15 @@ This is undocumented. You *can* do this, and if you're interested in doing it, y
 The default `RequestOrchestrator` is good enough for a majority of use cases. However, if you need high distributed throughput, it may not suffice. In this case, you can implement your own:
 
 ```ts
-import { ScrapingClient, IRequestOrchestrator, FetchTransform, FetchReturn } from "@sireatsalot/youtube.js";
+import { 
+    ScrapingClient,
+    IRequestOrchestrator,
+    FetchTransform,
+    FetchReturn 
+} from "@sireatsalot/youtube.js";
 import { ok } from "neverthrow";
 
 class CustomOrchestrator implements IRequestOrchestrator {
-    // the default signature is extremely verbose because it's auto-typed
     public async fetch(options: FetchOptions<any>): Promise<Result<string, any>> {
         return ok("I'm doing my best :)" as any);
     }
@@ -82,3 +86,11 @@ class CustomOrchestrator implements IRequestOrchestrator {
 
 const client = new ScrapingClient({ useOrchestrator: new CustomOrchestrator() });
 ```
+
+An orchestrator should have the following behavior:
+ - If no `transform` function is passed, `Ok<string, never>` should be returned, with the string being the requested page's raw text response.
+ - If a `transform` function is passed, it should instead return `Ok<ReturnType<typeof transform>, never>`
+   - If a transform method returns an `Err` or if it throws, it should either retry or eventually return an `Err<never, FetchError>` with an appropriate error code.
+
+
+Sometimes, certain pages may not load correctly or they're missing certain parts of their internal state for some reason. In those cases, `transform` should either throw or return an `Err` so the orchestrator can try again.
